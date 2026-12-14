@@ -33,8 +33,8 @@ protocol TerminalViewModel: ObservableObject {
     /// The command palette state.
     var commandPaletteIsShowing: Bool { get set }
 
-    /// The update overlay should be visible.
-    var updateOverlayIsVisible: Bool { get }
+    /// The pill overlay should be visible.
+    var pillOverlayIsVisible: Bool { get }
 
     /// The surface in the tree to have focus, if one was chosen.
     var focusedSurface: Ghostty.SurfaceView? { get }
@@ -144,9 +144,9 @@ struct TerminalView<ViewModel: TerminalViewModel>: View {
                     }
                 }
 
-                // Show update information above all else.
-                if viewModel.updateOverlayIsVisible {
-                    UpdateOverlay()
+                // Show the pill (updates and other prompts) above all else.
+                if viewModel.pillOverlayIsVisible {
+                    PillOverlay()
                 }
             }
             .frame(maxWidth: .greatestFiniteMagnitude, maxHeight: .greatestFiniteMagnitude)
@@ -185,7 +185,7 @@ private struct TmuxStatusBarView: View {
     }
 }
 
-private struct UpdateOverlay: View {
+private struct PillOverlay: View {
     var body: some View {
         if let appDelegate = NSApp.delegate as? AppDelegate {
             VStack {
@@ -193,7 +193,7 @@ private struct UpdateOverlay: View {
 
                 HStack {
                     Spacer()
-                    UpdatePill(model: appDelegate.updateViewModel)
+                    PillHost(center: appDelegate.pillCenter)
                         .padding(.bottom, 9)
                         .padding(.trailing, 9)
                 }

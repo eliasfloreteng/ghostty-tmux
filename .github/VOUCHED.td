@@ -97,6 +97,7 @@ clemg
 clinta
 cmwetherell
 complexsplit
+conan-kudo
 craig-b
 crayxt
 craziestowl
@@ -200,6 +201,8 @@ illiakrauchanka
 inv1x
 j-c-m
 j0hnm4r5
+jackdalberg
+jackfreem
 jacobsandlund
 jake-stewart
 jakeriksen
