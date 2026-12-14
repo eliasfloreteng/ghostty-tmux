@@ -2595,7 +2595,7 @@ test "a terminal that does not answer queries sends no replies" {
     handler.termio_messaged = false;
     try handler.deviceAttributes(.primary);
     try handler.deviceAttributes(.secondary);
-    try handler.deviceStatusReport(.operating_status);
+    try handler.deviceStatusReport(.{ .request = .operating_status });
     try handler.enquiry();
     handler.messageWriter(.{ .size_report = .csi_18_t });
     handler.messageWriter(.{ .color_scheme_report = .{ .force = true } });
