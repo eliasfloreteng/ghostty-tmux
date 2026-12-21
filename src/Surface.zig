@@ -2225,8 +2225,8 @@ fn recomputeInitialSize(
     ) catch return error.AppActionFailed;
 }
 
-/// Handle a request from the running program (CSI 8 t) to resize the
-/// window to the given grid size.
+/// Handle a request from the running program (CSI 8 t or DECCOLM) to
+/// resize the window to the given grid size.
 fn resizeWindow(
     self: *Surface,
     size: terminal.StreamAction.ResizeWindow,
